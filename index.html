@@ -10,16 +10,26 @@
     .prototype-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }
     .prototype-gallery figure { margin: 0; min-width: 0; }
     .prototype-gallery a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-    .final-story { display: flow-root; margin-block: 1.5rem; }
-    #final-week .final-story figure { margin: 0 0 .8rem 1.5rem; width: min(34%, 13rem); float: right; }
-    #final-week .final-story .wide-shot { width: min(49%, 24rem); }
-    #final-week .final-story .left-shot { float: left; margin: 0 1.5rem .8rem 0; }
-    .final-story img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
-    .final-story figcaption { margin-top: .45rem; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+    .fw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 2rem; justify-content: start; align-items: end; margin: 1.6rem 0 2.2rem; }
+    .fw-pair .fw-shot img { aspect-ratio: 554 / 1040; object-fit: cover; object-position: top; }
+    .fw-split { margin-top: 2.2rem; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2.5rem; align-items: start; margin-bottom: 1rem; }
+    .fw-split > div > h3:first-child { margin-top: 0; }
+    .fw-shot { margin: 0; min-width: 0; }
+    .fw-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    .fw-shot.wide { max-width: 36rem; margin: 1.4rem 0 2rem; }
+    .fw-shot figcaption { margin-top: .55rem; font-size: .85rem; line-height: 1.45; color: var(--muted); }
+    .fw-shot figcaption strong { color: var(--ink); }
+    .fw-closing { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
     @media (max-width: 700px) {
-      #final-week .final-story figure { float: none; margin: .8rem auto; width: min(65%, 12rem); }
-      #final-week .final-story .wide-shot { width: min(100%, 24rem); }
+      .fw-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      .fw-split { grid-template-columns: 1fr; gap: 1rem; }
+      .fw-split .fw-shot { width: min(60%, 13rem); }
     }
+    .journal-figure { margin: 1.6rem 0 2rem; }
+    .journal-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    .journal-figure.narrow { max-width: 34rem; }
+    .journal-figure figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+    .journal-figure figcaption strong { color: var(--ink); }
     .prototype-gallery a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .prototype-gallery img { display: block; width: 100%; height: auto; }
     .prototype-gallery figcaption { margin-top: .8rem; color: var(--muted); line-height: 1.65; }
@@ -77,8 +87,8 @@
         <a href="#week-07">Week 07</a>
         <a href="#week-08">Week 08</a>
         <a href="#week-09">Week 09</a>
-        <a href="#final-week" aria-current="page">Final Week</a>
-        <a href="#next-steps">Next Steps</a>
+        <a href="#final-week">Final Week</a>
+        <a href="#final-journal" aria-current="page">Final Journal</a>
       </nav>
     </aside>
 
@@ -88,9 +98,9 @@
         <h1>Live music,<br>around the corner.</h1>
         <p class="lede">Street musicians can put a live set on the map. Listeners can see who is playing nearby and whether they have time to walk over before the last song.</p>
         <dl class="project-facts">
-          <div><dt>Current sprint</dt><dd>A map home screen and a one-handed menu</dd></div>
-          <div><dt>Current stage</dt><dd>Revised after class review 03</dd></div>
-          <div><dt>Last updated</dt><dd>November 17, 2026</dd></div>
+          <div><dt>Current sprint</dt><dd>Final prototype and reflection</dd></div>
+          <div><dt>Current stage</dt><dd>Complete</dd></div>
+          <div><dt>Last updated</dt><dd>December 7, 2026</dd></div>
         </dl>
       </section>
 
@@ -543,18 +553,67 @@
       <section class="content-section journal" id="final-week">
         <header class="journal-heading"><div><p class="eyebrow">December 1, 2026</p><h2>Final Week</h2></div><span>From the map to the first song</span></header>
         <div class="journal-body">
-          <div class="final-story"><h3>What happens after I tap Start live?</h3><figure class="wide-shot"><a href="assets/final-setup-before.png" target="_blank" rel="noopener"><img src="assets/final-setup-before.png" alt="The original setup repeats location information above the duration choices." width="2048" height="1100" loading="lazy"></a><figcaption><strong>Earlier setup</strong><br>The original setup repeats location information above the duration choices.</figcaption></figure><p>Last week I moved the menu to the lower-right corner after a classmate asked whether Corner Set was a desktop or phone app. This week I followed that decision one screen further. I pictured holding a guitar with my left hand and opening Start live with my right thumb. The next screen asked me to read several lines about Place des Arts even though I had just been looking at it on the map. The only decision I needed to make was how long I wanted to play.</p>
-          <p>I removed the introductory copy and tried a small rotating view of the marked building. On its own, the building was hard to place. I brought back the surrounding blocks and let the camera slowly orbit the red marker. The location label and floor number give me the details at a glance, while the fountain and neighbouring rooftops connect the preview to the street I just saw.</p></div>
-          <div class="final-story"><h3>Choosing a duration with one hand</h3><figure class=""><a href="assets/final-setup-detail.png" target="_blank" rel="noopener"><img src="assets/final-setup-detail.png" alt="The neighbourhood preview sits above three equal duration tiles and the slide control." width="684" height="1260" loading="lazy"></a><figcaption><strong>Revised setup</strong><br>The neighbourhood preview sits above three equal duration tiles and the slide control.</figcaption></figure><p>I kept the 30- and 45-minute presets and replaced 60 minutes with Custom. Tapping Custom lets me type directly into the third tile. All three choices take up the same space, so typing a time keeps the slide-to-go-live control in place. I also matched the setup screen to the height of the map screen, removed an unnecessary scrollbar and gave the slider a little breathing room at the bottom.</p></div>
-          <div class="final-story"><h3>Finding my bearings on the street</h3><figure class="left-shot"><a href="assets/final-menu.webp" target="_blank" rel="noopener"><img src="assets/final-menu.webp" alt="Start live opens above the menu button on the map." width="538" height="1097" loading="lazy"></a><figcaption><strong>The right-thumb menu</strong><br>Start live opens above the menu button on the map.</figcaption></figure><p>From the lower-right menu I can switch to the audience view without leaving the map. I adjusted the opening map view so the framing stays consistent across screen sizes. For the simulated audience walk, I moved the blue starting dot onto the street in front of the CORNER SET sign. That gives me a landmark I can point to before I start walking. I also shortened the wait between pigeon flocks so there is a better chance of seeing one cross the neighbourhood during a short visit.</p></div>
-          <div class="final-story"><h3>One last pass on the Flyer theme</h3><figure class="wide-shot left-shot"><a href="assets/final-flyer-review.png" target="_blank" rel="noopener"><img src="assets/final-flyer-review.png" alt="The large offset title is legible while the small performer status blends into the dark header." width="1588" height="1186" loading="lazy"></a><figcaption><strong>Flyer before the contrast pass</strong><br>The large offset title is legible while the small performer status blends into the dark header.</figcaption></figure><p>My instructor suggested pushing the offset shadow further in the Flyer theme. I used the large CORNER SET lettering at the left as a reference for the phone header and increased the offset between the layers. The small performer name and online status needed a different treatment. Against the dark map they were almost invisible, so I increased their contrast and kept the heavier shadow on the display lettering.</p></div>
-          <p>I designedthe interface structure and the flow between the map, menu and setup screen. AI helped me generate the map and animations. One decision I kept coming back to myself was what the performer needed to see before the first song. That is how I ended up keeping the neighbourhood in view and reducing the setup to a location, a duration and one slide.</p>
-          <p><a href="https://alibaba1555.github.io/CART-498-Prototype-Project-Corner-Set/">Open the final prototype</a></p>
+          <h3>What happens after I tap Start live?</h3>
+          <p>Last week I moved the menu to the lower-right corner after a classmate asked whether Corner Set was a desktop or phone app. This week I followed that decision one screen further. I pictured holding a guitar with my left hand and opening Start live with my right thumb. The next screen asked me to read several lines about Place des Arts even though I had just been looking at it on the map. The only decision I needed to make was how long I wanted to play.</p>
+          <p>I removed the introductory copy and tried a small rotating view of the marked building. On its own, the building was hard to place. I brought back the surrounding blocks and let the camera slowly orbit the red marker. The location label and floor number give me the details at a glance, while the fountain and neighbouring rooftops connect the preview to the street I just saw.</p>
+          <div class="fw-pair">
+            <figure class="fw-shot"><a href="assets/final-setup-before-phone.webp" target="_blank" rel="noopener"><img src="assets/final-setup-before-phone.webp" alt="The earlier setup screen with a Set the moment headline, a Place des Arts text card and 30, 45 and 60 minute tiles." width="554" height="1040" loading="lazy"></a><figcaption><strong>Before</strong><br>A headline and a location card sit above the duration choices.</figcaption></figure>
+            <figure class="fw-shot"><a href="assets/final-setup-detail.png" target="_blank" rel="noopener"><img src="assets/final-setup-detail.png" alt="The revised setup with a 3D neighbourhood preview above 30, 45 and Custom duration tiles and the slide control." width="684" height="1260" loading="lazy"></a><figcaption><strong>After</strong><br>The neighbourhood preview sits above three equal tiles and the slide.</figcaption></figure>
+          </div>
+          <h3>Choosing a duration with one hand</h3>
+          <p>I kept the 30- and 45-minute presets and replaced 60 minutes with Custom. Tapping Custom lets me type directly into the third tile. All three choices take up the same space, so typing a time keeps the slide-to-go-live control in place. I also matched the setup screen to the height of the map screen, removed an unnecessary scrollbar and gave the slider a little breathing room at the bottom.</p>
+          <div class="fw-split">
+            <div><h3>Finding my bearings on the street</h3><p>From the lower-right menu I can switch to the audience view without leaving the map. I adjusted the opening map view so the framing stays consistent across screen sizes. For the simulated audience walk, I moved the blue starting dot onto the street in front of the CORNER SET sign. That gives me a landmark I can point to before I start walking. I also shortened the wait between pigeon flocks so there is a better chance of seeing one cross the neighbourhood during a short visit.</p></div>
+            <figure class="fw-shot"><a href="assets/final-menu.webp" target="_blank" rel="noopener"><img src="assets/final-menu.webp" alt="Start live opens above the menu button on the map." width="538" height="1097" loading="lazy"></a><figcaption><strong>The right-thumb menu</strong><br>Start live opens above the menu button.</figcaption></figure>
+          </div>
+          <h3>One last pass on the Flyer theme</h3>
+          <p>My instructor suggested pushing the offset shadow further in the Flyer theme. I used the large CORNER SET lettering at the left as a reference for the phone header and increased the offset between the layers. The small performer name and online status needed a different treatment. Against the dark map they were almost invisible, so I increased their contrast and kept the heavier shadow on the display lettering.</p>
+          <figure class="fw-shot wide"><a href="assets/final-flyer-review.png" target="_blank" rel="noopener"><img src="assets/final-flyer-review.png" alt="The large offset title is legible while the small performer status blends into the dark header." width="1588" height="1186" loading="lazy"></a><figcaption><strong>Flyer before the contrast pass</strong><br>The large offset title reads well, while the small performer status blends into the dark header.</figcaption></figure>
+          <div class="fw-closing">
+            <p>I designed the interface structure and the flow between the map, menu and setup screen. AI helped me generate the map and animations. One decision I kept coming back to myself was what the performer needed to see before the first song. That is how I ended up keeping the neighbourhood in view and reducing the setup to a location, a duration and one slide.</p>
+            <p><a href="https://alibaba1555.github.io/CART-498-Prototype-Project-Corner-Set/">Open the final prototype ↗</a></p>
+          </div>
         </div>
       </section>
-      <section class="content-section" id="next-steps">
-        <header class="section-heading"><p class="section-number">07</p><div><p class="eyebrow">To Test</p><h2>Next Steps</h2></div></header>
-        <ul><li>Depend on the results of the previous tests.</li><li>Think about the same task with someone who holds their phone in their left hand.</li><li>Have a listener walk to Mika and see whether they open the arrival message without a hint.</li></ul>
+      <section class="content-section journal" id="final-journal">
+        <header class="journal-heading"><div><p class="eyebrow">December 7, 2026</p><h2>Final Journal</h2></div><span>The few minutes between hearing and arriving</span></header>
+        <div class="journal-body">
+          <h3>Where Corner Set started</h3>
+          <p>In September, Corner Set was a brief about one performer. Someone arrives at a corner with a guitar, decides to play for 45 minutes and should be live in about three taps. My first prototype followed that literally: a light home screen with “Ready when you are,” a flat map with a soft circle for the public area, a duration picker with 30, 45 and 60 minutes, and a large timer. It worked, but most of the screen was spent telling the performer what the app was instead of showing them where they were.</p>
+          <figure class="journal-figure narrow"><a href="assets/final-then-now.webp" target="_blank" rel="noopener"><img src="assets/final-then-now.webp" alt="Left: the Week 03 home screen with a headline, a flat map circle and a Start a set button. Right: the final Flyer home screen with a full-height 3D map of Place des Arts and a Menu button in the lower-right corner." width="1260" height="1412" loading="lazy"></a><figcaption><strong>Week 03 and the final home screen</strong><br>The headline and the flat circle gave way to a map that fills the phone. The approximate-area idea stayed. It is now the red marker, its floor label and the rings around it.</figcaption></figure>
+          <p>Looking at the two screens side by side, the biggest change is not the colour. It is that the map stopped being an illustration under a button and became the place where both roles begin. Over the semester I removed the marketing copy, let the map grow upward, turned it into a 3D block I could rotate, and then gave it Montréal clues: Place des Arts, the fountain, the waterfront, pigeons, and the CORNER SET rooftop sign that works as a landmark.</p>
+
+          <h3>The final performer flow</h3>
+          <p>The performer path is now <strong>Menu → Start live → choose a duration → slide</strong>. Menu sits under my right thumb. The setup screen shows the neighbourhood around the marker, the floor, and three equal tiles: 30 min, 45 min and Custom. The slide is the only commitment. When it finishes, colour spreads from the handle and the timer takes over the screen, because during a set the one thing I need to know is how much time is left. A double-tap on the ring adds ten minutes, and tips and encore requests wait underneath the timer instead of competing with it.</p>
+          <figure class="journal-figure"><a href="assets/final-performer-flow.webp" target="_blank" rel="noopener"><img src="assets/final-performer-flow.webp" alt="Three Flyer screens: the lower-right menu open with Start live highlighted, the setup screen with a 3D preview of Place des Arts and 30, 45 and Custom duration tiles above Slide to go live, and the live screen with a 29:58 countdown ring." width="2026" height="1412" loading="lazy"></a><figcaption><strong>From the map to the first song</strong><br>Menu, setup and the live timer in the final Flyer theme.</figcaption></figure>
+
+          <h3>The final listener flow</h3>
+          <p>The audience side answers one question: “If I walk over now, will they still be playing?” A listener sets the range, taps a red pin and sees the walking time beside the time left in the set. During the simulated walk, the blue dot follows the streets and the dashed route shortens. Near the end of the project I fixed a bug where the app kept showing Leo while I was standing next to Nina. The connection now always goes to the closest artist, so what happens on screen matches where I am on the map. When I arrive, a small “You’re near Mika” message appears above Menu. I can choose when to open it, and the card then changes the walk time to <strong>Here</strong> and offers Leave a tip and Save this moment.</p>
+          <figure class="journal-figure"><a href="assets/final-audience-flow.webp" target="_blank" rel="noopener"><img src="assets/final-audience-flow.webp" alt="Three audience screens: the map with the range slider, red performance pins and a blue You dot by the court; the same map after the walk with a Live near you, You’re near Mika message; and Mika’s connected card showing Walk time Here, 34 minutes remaining, Leave a tip and Save this moment." width="2026" height="1412" loading="lazy"></a><figcaption><strong>Walking over to Mika</strong><br>Choosing from the map, arriving, then opening the artist card when I’m ready.</figcaption></figure>
+
+          <h3>Details a screenshot misses</h3>
+          <p>A few parts of Corner Set only make sense when they move, so they rarely show up in a single screenshot. They are also the parts that classmates mentioned most when they tried the prototype.</p>
+          <p><strong>Switching roles.</strong> Double-tapping the avatar switches between Performer and Audience. A layer of black lines and a white wave spread out from the avatar that was tapped and cover the page before the other view appears. I based the motion on a 2D animation from a p5 game style, then adjusted the timing to about two and a half seconds so it doesn’t feel slow. Getting it smooth took more work than I expected. The page briefly froze at the moment it swapped, and because the two views were different lengths, the header jumped. Once the menu moved to the lower-right corner, I kept the double-tap and added a labelled Switch to audience option, so the transition is something people discover rather than something they need to find.</p>
+          <figure class="journal-figure"><a href="assets/final-role-switch.webp" target="_blank" rel="noopener"><img src="assets/final-role-switch.webp" alt="Three frames of the role transition: black wavy lines sweep across the performer map, white waves reveal the audience map, and the audience view settles with a Follow the blue dot message." width="2026" height="1412" loading="lazy"></a><figcaption><strong>From performer to audience</strong><br>The wave starts from the avatar, covers the map and settles on the audience view.</figcaption></figure>
+          <p><strong>Hearing before walking.</strong> Before deciding to head over, a listener can play a 15-second preview of the set. For Alex, the preview plays seconds 11 to 26 of his recording rather than the very beginning. That is enough to get a sense of the style before deciding whether the walk is worth it.</p>
+          <p><strong>Leaving a tip.</strong> Tipping starts from the artist card. The listener picks $3, $5 or $10, then sees an Apple Pay-style sheet, double-taps to pay and watches a simulated Face ID check before “Done! Thank you.” The whole flow is a demo with a placeholder card, but it lets someone trying the prototype go through the whole sequence, from choosing an amount to the confirmation, instead of stopping at a button.</p>
+          <figure class="journal-figure"><a href="assets/final-tipping.webp" target="_blank" rel="noopener"><img src="assets/final-tipping.webp" alt="Three tipping screens: Support Mika with $3, $5 and $10 options and Pay with Apple Pay; an Apple Pay demo sheet showing a $3.00 tip and Double-tap here to pay; and the same sheet with a check mark and Done! Thank you." width="2026" height="1412" loading="lazy"></a><figcaption><strong>Tipping Mika</strong><br>Choosing an amount, the demo payment sheet and the confirmation.</figcaption></figure>
+          <p><strong>Saving the moment.</strong> Save this moment prints a small ticket, sliding out like paper from a receipt printer. It shows the artist, the place, the date and time, a little map and an “I was here” stamp, and it is labelled as a keepsake rather than an admission ticket. Tickets collect in My Moments and can be deleted. It is not something the brief asked for, but it gives the end of the walk a small reward and makes the evening easier to remember later.</p>
+          <figure class="journal-figure"><a href="assets/final-moment-ticket.webp" target="_blank" rel="noopener"><img src="assets/final-moment-ticket.webp" alt="Three frames of a Moment Ticket printing: the bottom edge with an I was here stamp appears first, then Mika’s name and the date, and finally the full ticket with a map, Mika, Dec 7, 2026 and Keep exploring." width="2026" height="1412" loading="lazy"></a><figcaption><strong>Printing a Moment Ticket</strong><br>The ticket feeds out from the top until the whole keepsake is visible.</figcaption></figure>
+
+          <h3>What the feedback actually changed</h3>
+          <p>Looking back, each round of feedback moved one specific part of the design. My instructor said the interface looked more like a B2B tool than a product about live music. That led to the three card studies and then to the Studio and Flyer themes, with Flyer chosen for the final presentation. A classmate asked whether Corner Set was meant for a desktop or a phone. That question became the full-screen map and the right-thumb menu. Another person said they would not have found the Performer and Audience switch without help, so it became a labelled menu item. Across the eight survey responses I summarised, people liked the walking simulation, the slide to go live and the role transition, and some found the screen too crowded. The final version keeps those three moments and removes most of what surrounded them.</p>
+
+          <h3>What I left out</h3>
+          <p>Several things I liked did not survive: the “Your city. Your stage.” headline, the 60-minute preset, coloured trails behind the slider, rings around the screens, and a denser waterfront with more buildings. Each one looked good on its own, but it pulled my attention away from the location, the time or the gesture. The most useful design question this semester was usually “What does this person need to see right now?” and the answer was often shorter than what I had on screen.</p>
+
+          <h3>What I learned</h3>
+          <p>At the start I thought the main design problem was the publish button. By the end I realised the part I cared most about was the few minutes after someone decides to walk over. The slide starts the countdown, the listener hears a short preview, compares two numbers, starts walking, and the phone recognises the person they are now standing in front of. That sequence only works when the map, the time and the musician all stay connected, so most of my late changes were about keeping those connections clear.</p>
+          <p>I also learned how much a prototype for testing needs its own design. The simulated walk, the side checklist, the demo tip and the reset controls are not part of the final app, but they let classmates try the full experience in a classroom without me explaining each step. The questions I asked were better when the prototype could show the situation instead of describing it.</p>
+          <h3>Keeping this journal</h3>
+          <p>This site changed alongside the prototype. It started with personas, assumptions, a user flow and wireframes, then turned into a weekly record of client requests, classmate feedback and what I changed in response. I added floating keyword bubbles so a reader can jump to a sentence: the bubble pops, the page scrolls, and an irregular ink mark spreads around the words. Writing each week made me explain why a change was worth making, not just what changed.</p>
+          <p><a href="https://alibaba1555.github.io/CART-498-Prototype-Project-Corner-Set/">Open the final prototype ↗</a></p>
+        </div>
       </section>
     </main>
   </div>
